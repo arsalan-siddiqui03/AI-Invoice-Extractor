@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Invoice Extractor</title>
+    <!-- CSS file link -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>AI Invoice Extractor</h1>
+            <p>PDF ya Image upload karein — bina save kiye extract hoga aur seedha PostgreSQL me jayega</p>
+        </header>
+
+        <!-- 1. File Upload Section -->
+        <section class="upload-card">
+            <div class="drop-zone" id="drop-zone">
+                <input type="file" id="file-input" accept=".pdf,image/png,image/jpeg,image/webp" hidden>
+                <div class="drop-content">
+                    <span class="upload-icon">📄</span>
+                    <h3>Invoice PDF ya Image yahan drop karein</h3>
+                    <p>ya <button type="button" id="browse-btn" class="link-btn">Browse File</button> par click karein</p>
+                    <small>Supported formats: PDF, JPG, PNG, WEBP</small>
+                </div>
+            </div>
+
+            <!-- Selected File Name & Action Button -->
+            <div id="file-preview" class="file-preview hidden">
+                <span id="selected-filename">invoice.pdf</span>
+                <button type="button" id="extract-btn" class="primary-btn">Extract & Save to DB</button>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loader" class="loader hidden">
+                <div class="spinner"></div>
+                <p>Local AI invoice padh raha hai... Thoda intezar karein</p>
+            </div>
+
+            <!-- Error Alert Box -->
+            <div id="error-box" class="error-box hidden"></div>
+        </section>
+
+        <!-- 2. Extracted Invoice Result Section (Extraction ke baad dikhega) -->
+        <section id="result-section" class="result-card hidden">
+            <div class="card-header">
+                <h2>Extracted Invoice Details</h2>
+                <span id="invoice-status" class="badge">Saved in PostgreSQL</span>
+            </div>
+
+            <!-- Basic Invoice Fields Grid -->
+            <div class="details-grid">
+                <div class="detail-item">
+                    <label>Invoice Number</label>
+                    <p id="res-invoice-number">-</p>
+                </div>
+                <div class="detail-item">
+                    <label>Vendor Name</label>
+                    <p id="res-vendor-name">-</p>
+                </div>
+                <div class="detail-item">
+                    <label>Vendor GSTIN</label>
+                    <p id="res-vendor-gstin">-</p>
+                </div>
+                <div class="detail-item">
+                    <label>Invoice Date</label>
+                    <p id="res-invoice-date">-</p>
+                </div>
+                <div class="detail-item">
+                    <label>Due Date</label>
+                    <p id="res-due-date">-</p>
+                </div>
+                <div class="detail-item">
+                    <label>Currency</label>
+                    <p id="res-currency">INR</p>
+                </div>
+            </div>
+
+            <!-- Line Items Table -->
+            <h3>Line Items</h3>
+            <div class="table-wrapper">
+                <table id="items-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Description</th>
+                            <th>Qty</th>
+                            <th>Unit Price</th>
+                            <th>Total Price</th>
+                        </tr>
+                    </thead>
+                    <tbody id="items-tbody">
+                        <!-- JS se rows yahan add hongi -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Totals Summary -->
+            <div class="totals-box">
+                <div class="total-row">
+                    <span>Subtotal:</span>
+                    <strong id="res-subtotal">0.00</strong>
+                </div>
+                <div class="total-row">
+                    <span>Tax Amount:</span>
+                    <strong id="res-tax">0.00</strong>
+                </div>
+                <div class="total-row grand-total">
+                    <span>Total Amount:</span>
+                    <strong id="res-total">0.00</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Saved Invoices History (PostgreSQL se aane wali list) -->
+        <section class="history-card">
+            <div class="card-header">
+                <h2>Saved Invoices (PostgreSQL Database)</h2>
+                <button type="button" id="refresh-btn" class="secondary-btn">Refresh List</button>
+            </div>
+            <div class="table-wrapper">
+                <table id="history-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Invoice #</th>
+                            <th>Vendor</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody">
+                        <!-- Saved invoices yahan dikhenge -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript file link -->
+    <script src="app.js"></script>
+</body>
+</html>
